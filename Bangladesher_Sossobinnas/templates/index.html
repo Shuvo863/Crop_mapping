@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বাংলাদেশের শস্যবিন্যাস</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>বাংলাদেশের শস্যবিন্যাস</h1>
+        </header>
+
+        <main>
+            <section id="search-panel">
+                <!-- Box 0: All Districts Mode -->
+                <div class="glass-card search-box districts-all-box">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="all-districts-toggle">
+                        <label for="all-districts-toggle" style="font-size: 1.1rem; cursor: pointer;">সারা দেশের জেলা
+                            ভিত্তিক ম্যাপ</label>
+                    </div>
+                </div>
+
+                <!-- Box 1: Location Selection -->
+                <div class="glass-card search-box">
+                    <h4 class="box-title">লোকেশন নির্বাচন</h4>
+                    <div class="search-group">
+                        <label>বিভাগ</label>
+                        <select id="division-select">
+                            <option value="">-- বিভাগ --</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <label>জেলা</label>
+                        <select id="district-select" disabled>
+                            <option value="">-- জেলা --</option>
+                        </select>
+                    </div>
+                    <div class="info-group">
+                        <div id="selected-label">সব বিভাগ ও জেলা</div>
+                    </div>
+                </div>
+
+                <!-- Box 2: Map Label Control -->
+                <div class="glass-card search-box">
+                    <h4 class="box-title">ম্যাপ লেবেল নিয়ন্ত্রণ</h4>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="label-visibility" value="both" checked>
+                            <span>নাম ও তথ্য</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="label-visibility" value="name">
+                            <span>শুধু নাম</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="label-visibility" value="none">
+                            <span>নাম ও তথ্য বিহীন</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Box 3: Sossho Mapping -->
+                <div class="glass-card search-box mapping-box">
+                    <h4 class="box-title">শস্য ম্যাপিং</h4>
+                    <div class="search-group">
+                        <div class="toggle-group">
+                            <button id="mode-area">আয়তন অনুযায়ী</button>
+                            <button id="mode-production">উৎপাদন অনুযায়ী</button>
+                        </div>
+                    </div>
+                    <div class="search-group">
+                        <label for="crop-search">শস্য অনুসন্ধান</label>
+                        <input type="text" id="crop-search" placeholder="শস্যের নাম লিখুন..." class="search-input">
+                    </div>
+                    <div class="search-group">
+                        <label for="crop-select">শস্য নির্বাচন করুন</label>
+                        <select id="crop-select" class="search-select">
+                            <option value="">-- ফসল --</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <div id="map-container">
+                <div id="map"></div>
+                <!-- Compass Overlay -->
+                <div id="compass">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Compass_rose_simple.svg"
+                        alt="Compass" />
+                </div>
+            </div>
+
+            <section id="analysis-panel">
+                <div class="glass-card side-panel">
+                    <h3>শস্য বিশ্লেষণ (শীর্ষ ১০)</h3>
+                    <div class="chart-container">
+                        <canvas id="areaChart"></canvas>
+                    </div>
+                    <div class="chart-divider"></div>
+                    <div class="chart-container">
+                        <canvas id="productionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/script.js"></script>
+</body>
+
+</html>
